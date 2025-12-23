@@ -1,0 +1,9 @@
+<app-pass-count></app-pass-count>
+
+<ul class="list-group my-3">
+    <li class="list-group-item" *ngFor="let pass of passengerArr">
+        {{pass.fullname}}
+    </li>
+</ul>
+
+<app-passenger-card [passobj]="pass" *ngFor="let pass of passengerArr"> </app-passenger-card>
