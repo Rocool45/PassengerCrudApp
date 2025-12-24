@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { PassengerService } from '../../service/passenger.service';
 
 @Component({
@@ -7,6 +7,8 @@ import { PassengerService } from '../../service/passenger.service';
   styleUrls: ['./pass-count.component.scss']
 })
 export class PassCountComponent implements OnInit {
+  @Input() totalcount !: number;
+  @Input() checkedInC !:number;
   constructor(
     private _passengerService :PassengerService
   ) { }

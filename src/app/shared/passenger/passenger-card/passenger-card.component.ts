@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
 import { Ipassenger } from '../../model/passenger';
 import { MatCardModule } from "@angular/material/card";
 import { PassengerService } from '../../service/passenger.service';
@@ -21,6 +21,7 @@ export class PassengerCardComponent implements OnInit {
     private _matDialogbox : MatDialog
   ) { }
 
+  @Output() emitRemoveflag :EventEmitter<boolean> = new EventEmitter<boolean>()
   ngOnInit(): void {
   }
 
@@ -53,6 +54,9 @@ configobj.data = " are you sure, you want to remove this Passenger"
             this._passService.removePass(id)
     .subscribe({
       next:res=>{
+      if( this.passobj.checkedIn){
+        this.emitRemoveflag.emit(true)
+      }
         this._snackBarService.openSnackBar("this Passenger is removed successfully")
       }
     })

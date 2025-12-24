@@ -15,25 +15,27 @@ export class PassengerDashboardComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-        this._passengerService.fetchAllpass()
+        this.getPassData()
+        this.checkinc()
+  }
+
+
+  getPassData(){
+            this._passengerService.fetchAllpass()
         .subscribe({
           next:res=>{
             this.passengerArr = res
           }
         })
-
-        this.getpasschecin()
-        this.checkinc()
-  }
-
-
-  getpasschecin(){
-            this.passengerArr.length;
   }
   checkinc(){
         this.checkInCount =  this.passengerArr.filter(p=>p.checkedIn).length
-    //  this.checkInCount = checkInpass.length
+   
   }
 
-
+  getRemoveFlag(flag:boolean){
+      if(flag){
+        this.checkinc()
+      }
+  }
 }

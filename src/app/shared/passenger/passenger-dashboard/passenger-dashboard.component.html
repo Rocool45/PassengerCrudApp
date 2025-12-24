@@ -1,9 +1,13 @@
-<app-pass-count></app-pass-count>
+<app-pass-count [totalcount]="passengerArr.length" [checkedInC]="checkInCount"></app-pass-count>
 
-<ul class="list-group my-3">
+<ul class="list-group my-3" *ngIf="passengerArr.length > 0; else noData">
     <li class="list-group-item" *ngFor="let pass of passengerArr">
         {{pass.fullname}}
     </li>
 </ul>
 
-<app-passenger-card [passobj]="pass" *ngFor="let pass of passengerArr"> </app-passenger-card>
+<app-passenger-card (emitRemoveflag)="getRemoveFlag($event)" [passobj]="pass" *ngFor="let pass of passengerArr"> </app-passenger-card>
+
+<ng-template #noData>
+    <p class="alert alert-primary text-center mt-5">No passenger data</p>
+</ng-template>
